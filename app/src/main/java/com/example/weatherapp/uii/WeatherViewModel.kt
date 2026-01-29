@@ -36,3 +36,4 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 }
+// core weather loading logic
