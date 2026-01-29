@@ -39,3 +39,5 @@ The app fetches real-time weather data from a remote API and displays the curren
 - The application follows MVVM architecture.
 - All network operations are executed off the main thread.
 - The project was developed as part of Assignment 7 for Native Mobile Development.
+## Submission
+This project was submitted as part of Assignment 7.
