@@ -24,9 +24,8 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
             error.value = null
             try {
                 val (t, f) = repo.load(city)
-                temp.value = if (prefs.isCelsius()) t else t * 9 / 5 + 32
-                forecast.value =
-                    if (prefs.isCelsius()) f else f.map { it * 9 / 5 + 32 }
+                temp.value = t
+                forecast.value = f
             } catch (e: Exception) {
                 temp.value = repo.cachedTemp()
                 error.value = "Offline / city not found"

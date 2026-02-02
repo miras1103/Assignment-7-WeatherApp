@@ -54,18 +54,22 @@ fun Screen(
         if (loading) CircularProgressIndicator()
 
         temp?.let {
-            Text("Now: ${"%.1f".format(it)} ${if (isC) "°C" else "°F"}")
+            val shownTemp = if (isC) it else it * 9 / 5 + 32
+            Text("Now: ${"%.1f".format(shownTemp)} ${if (isC) "°C" else "°F"}")
         }
+
 
         if (forecast.isNotEmpty()) {
             Text("3-day max:")
             forecast.forEach {
-                Text("• ${"%.1f".format(it)}")
+                val shown = if (isC) it else it * 9 / 5 + 32
+                Text("• ${"%.1f".format(shown)}")
             }
         }
 
-        error?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
+
+            error?.let {
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
         }
     }
-}
